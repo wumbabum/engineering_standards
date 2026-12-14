@@ -639,6 +639,21 @@
       ]
     },
     {
+      "name": "Use Do End For Multiline Bodies",
+      "tags": [],
+      "references": [
+        {
+          "comment_url": "https://github.com/CityBaseInc/graphql_service/pull/689#discussion_r4893925523",
+          "repo": "graphql_service",
+          "pr_number": 689,
+          "author": "jdfrens",
+          "path": "lib/gateways/payment_api.ex",
+          "line": 166,
+          "created_at": "2026-12-11T21:08:14Z"
+        }
+      ]
+    },
+    {
       "name": "Reject Invalid Input With Guards",
       "tags": [],
       "references": [

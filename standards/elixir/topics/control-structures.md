@@ -232,6 +232,29 @@ Do not add clauses for return values that cannot occur. Handle only the cases th
 or the callback contract documents, and collapse to a single clause when the value's type
 is already constrained.
 
+#### Use `do..end` For Multiline Bodies
+
+Use `do..end` when a function body spans more than one line, and write every clause of a
+function in the same form. If any clause body is multiline, write all of the function's
+clauses with `do..end`; use `do:` only when every clause body fits on one line.
+
+- A long head that wraps `do:` onto the next line still has a one-line body, so `do:` is
+  fine there.
+
+```elixir
+defp parse_session_body(%{"data" => %{"id" => id} = data}) when is_binary(id) do
+  {:ok,
+   %{
+     session_id: id,
+     generic_payment_completion: data["display"] == "obfuscated"
+   }}
+end
+
+defp parse_session_body(_decoded) do
+  {:error, :invalid_session_response}
+end
+```
+
 ## Guards
 
 #### Reject Invalid Input With Guards
@@ -342,7 +365,9 @@ the recursive body.
 
 Prefer:
 ```elixir
-defp clear_all_sessions(nil, _config), do: :ok
+defp clear_all_sessions(nil, _config) do
+  :ok
+end
 
 defp clear_all_sessions(url, config) do
   {:ok, next_url} = fetch_page(url, config)
